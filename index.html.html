@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Mastery — Form Pengajuan Konten Video</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F7FB;
+    --surface:#FFFFFF;
+    --navy-900:#0E2A4E;
+    --navy-700:#1D4276;
+    --navy-100:#E7EDF6;
+    --amber-500:#F2A93B;
+    --amber-600:#D98E1B;
+    --amber-100:#FCEFDA;
+    --ink:#1A2233;
+    --muted:#5B6B85;
+    --line:#DDE3EE;
+    --maroon-600:#B3323E;
+    --maroon-100:#F7E4E6;
+    --success-600:#2F8F5B;
+    --success-100:#E4F3EA;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(14,42,78,0.04), 0 8px 24px rgba(14,42,78,0.06);
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;color:var(--navy-900);margin:0;}
+  .page{max-width:880px;margin:0 auto;padding:40px 20px 64px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:8px 4px 28px;}
+  .eyebrow{
+    display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;
+    color:var(--navy-700);text-transform:uppercase;margin-bottom:10px;
+  }
+  .hero h1{font-size:32px;font-weight:800;line-height:1.2;letter-spacing:-.01em;}
+  .hero h1 span{color:var(--amber-600);}
+  .rule{height:4px;width:64px;border-radius:2px;margin:16px 0 18px;
+    background:linear-gradient(90deg,var(--navy-700),var(--amber-500));}
+  .hero p{font-size:15.5px;color:var(--muted);max-width:640px;margin:0;}
+
+  /* ---------- quick facts ---------- */
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px;}
+  .chip{
+    font-size:13px;font-weight:500;color:var(--navy-700);background:var(--navy-100);
+    border-radius:999px;padding:7px 14px;
+  }
+
+  /* ---------- mechanism strip ---------- */
+  .mech{margin-top:30px;}
+  .mech-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:6px;}
+  .mech-head h2{font-size:15px;font-weight:700;}
+  .mech-head span{font-size:13px;color:var(--muted);}
+  .mech-grid{
+    display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
+  }
+  .mech-step{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:14px 12px;min-height:118px;display:flex;flex-direction:column;gap:8px;
+  }
+  .mech-num{
+    width:26px;height:26px;border-radius:50%;background:var(--amber-500);color:var(--navy-900);
+    font-family:'Sora',sans-serif;font-weight:800;font-size:13px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .mech-step .t{font-size:12.5px;font-weight:700;color:var(--navy-900);line-height:1.25;}
+  .mech-step .d{font-size:11.5px;color:var(--amber-600);font-weight:600;}
+  .mech-step .s{font-size:11.5px;color:var(--muted);line-height:1.35;}
+
+  /* ---------- divider ---------- */
+  .divider{display:flex;align-items:center;gap:14px;margin:44px 0 22px;}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+  .divider span{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-700);}
+
+  /* ---------- cards / fields ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px 24px 22px;margin-bottom:18px;
+  }
+  .card h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+  .card .card-sub{font-size:13px;color:var(--muted);margin-bottom:18px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{margin-bottom:16px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{
+    display:block;font-size:13.5px;font-weight:600;color:var(--navy-900);margin-bottom:6px;
+  }
+  .field label .opt{font-weight:400;color:var(--muted);}
+  .req{color:var(--maroon-600);margin-left:2px;}
+  .hint{font-size:12px;color:var(--muted);margin-top:5px;}
+  input[type=text],input[type=date],input[type=url],textarea,select{
+    width:100%;font-family:'Inter',sans-serif;font-size:14.5px;color:var(--ink);
+    background:#FBFCFE;border:1px solid var(--line);border-radius:9px;
+    padding:10px 12px;transition:border-color .15s,box-shadow .15s;
+  }
+  textarea{min-height:76px;resize:vertical;line-height:1.5;}
+  input:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--navy-700);box-shadow:0 0 0 3px rgba(29,66,118,.12);
+  }
+  .field.error input,.field.error textarea{border-color:var(--maroon-600);background:var(--maroon-100);}
+  .error-msg{display:none;font-size:12px;color:var(--maroon-600);margin-top:5px;font-weight:600;}
+  .field.error .error-msg{display:block;}
+  .deadline-hint{
+    font-size:12.5px;margin-top:6px;padding:8px 10px;border-radius:8px;
+    background:var(--navy-100);color:var(--navy-700);display:none;
+  }
+  .deadline-hint.warn{background:var(--maroon-100);color:var(--maroon-600);}
+
+  /* ---------- badge (signature element, reused) ---------- */
+  .badge{
+    width:30px;height:30px;border-radius:50%;background:var(--navy-900);color:#fff;
+    font-family:'Sora',sans-serif;font-weight:800;font-size:13px;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .badge.gray{background:var(--muted);}
+
+  /* ---------- type selector ---------- */
+  .type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .type-card{
+    border:1.5px solid var(--line);border-radius:12px;padding:14px 12px;cursor:pointer;
+    background:#FBFCFE;transition:border-color .15s,background .15s,transform .1s;
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .type-card:hover{border-color:var(--navy-700);}
+  .type-card:active{transform:scale(.99);}
+  .type-card.selected{border-color:var(--navy-900);background:var(--navy-100);}
+  .type-card .tt{font-size:13px;font-weight:700;color:var(--navy-900);line-height:1.3;}
+  .type-card .ts{font-size:11.5px;color:var(--muted);line-height:1.3;}
+  .type-err{display:none;font-size:12px;color:var(--maroon-600);font-weight:600;margin-top:10px;}
+  .type-err.show{display:block;}
+
+  .section-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+
+  /* ---------- actions ---------- */
+  .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;}
+  button{font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;border-radius:9px;
+    padding:11px 20px;cursor:pointer;border:1px solid transparent;transition:opacity .15s,transform .1s;}
+  button:active{transform:scale(.98);}
+  .btn-primary{background:var(--amber-500);color:var(--navy-900);}
+  .btn-primary:hover{background:var(--amber-600);}
+  .btn-primary:disabled{opacity:.6;cursor:not-allowed;}
+  .btn-secondary{background:transparent;color:var(--navy-700);border-color:var(--line);}
+  .btn-secondary:hover{background:var(--navy-100);}
+
+  /* ---------- confirmation ---------- */
+  .confirm{
+    border:1px solid var(--success-600);background:var(--success-100);border-radius:var(--radius);
+    padding:20px 22px;margin-top:18px;display:none;
+  }
+  .confirm.show{display:block;}
+  .confirm h3{color:var(--success-600);font-size:15.5px;margin-bottom:8px;}
+  .confirm p{font-size:13.5px;color:var(--ink);margin:0 0 10px;}
+  .confirm dl{display:grid;grid-template-columns:150px 1fr;gap:6px 10px;font-size:13px;margin:0;}
+  .confirm dt{color:var(--muted);font-weight:600;}
+  .confirm dd{margin:0;}
+
+  /* ---------- history ---------- */
+  .history-note{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+  .history-empty{font-size:13.5px;color:var(--muted);padding:18px 0;text-align:center;}
+  .hist-item{
+    display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);
+  }
+  .hist-item:first-child{border-top:none;}
+  .hist-body{flex:1;min-width:0;}
+  .hist-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .hist-name{font-size:14px;font-weight:700;color:var(--navy-900);}
+  .hist-type{font-size:11.5px;color:var(--muted);}
+  .hist-meta{font-size:12px;color:var(--muted);margin-top:3px;}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:38px;font-size:12.5px;color:var(--muted);}
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+  .role-card{background:var(--navy-100);border-radius:10px;padding:12px 14px;}
+  .role-card .rt{font-size:12.5px;font-weight:700;color:var(--navy-900);margin-bottom:3px;}
+  .role-card .rd{font-size:12px;color:var(--navy-700);}
+  .benefit{font-size:12.5px;line-height:1.6;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  @media (max-width:720px){
+    .mech-grid{grid-template-columns:repeat(2,1fr);}
+    .type-grid{grid-template-columns:repeat(2,1fr);}
+    .grid2{grid-template-columns:1fr;}
+    .roles{grid-template-columns:1fr;}
+    .hero h1{font-size:26px;}
+    .confirm dl{grid-template-columns:120px 1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div aria-live="polite" class="sr-only" id="liveRegion"></div>
+
+  <header class="hero">
+    <span class="eyebrow">Product Mastery</span>
+    <h1>Form Pengajuan <span>Konten Video</span></h1>
+    <div class="rule"></div>
+    <p>Isi form ini untuk mengajukan pembuatan video microlearning, supaya seluruh pegawai (terutama frontliner/RM/sales) bisa menguasai produk secara mandiri dan real-time tanpa menunggu training tatap muka.</p>
+    <div class="facts">
+      <span class="chip">Durasi 2–5 menit (maks 7 menit)</span>
+      <span class="chip">1x putaran revisi standar sebelum publish</span>
+      <span class="chip">SLA tayang maks H+7 dari go-live</span>
+      <span class="chip">Diunggah ke knowledge hub per lini produk</span>
+    </div>
+  </header>
+
+  <section class="mech">
+    <div class="mech-head">
+      <h2>Alur setelah kamu mengirim form ini</h2>
+      <span>Total ±2 minggu dari pengajuan sampai tayang</span>
+    </div>
+    <div class="mech-grid">
+      <div class="mech-step"><div class="mech-num">1</div><div class="t">Pengajuan</div><div class="d">H-2 minggu</div><div class="s">Kamu mengisi form ini.</div></div>
+      <div class="mech-step"><div class="mech-num">2</div><div class="t">Follow up</div><div class="d">maks H+3</div><div class="s">Tim MUG menghubungi PIC untuk mendalami detail konten.</div></div>
+      <div class="mech-step"><div class="mech-num">3</div><div class="t">Penyusunan draft</div><div class="d">maks H-7</div><div class="s">Tim MUG menyusun script & storyboard.</div></div>
+      <div class="mech-step"><div class="mech-num">4</div><div class="t">Review & approval</div><div class="d">H-6</div><div class="s">Tim Product memvalidasi akurasi draft.</div></div>
+      <div class="mech-step"><div class="mech-num">5</div><div class="t">Produksi final</div><div class="d">H-5</div><div class="s">Pengambilan gambar/video, voice over, editing.</div></div>
+      <div class="mech-step"><div class="mech-num">6</div><div class="t">Publikasi</div><div class="d">H-H / H+3</div><div class="s">Naik ke knowledge hub + notifikasi ke pegawai.</div></div>
+    </div>
+  </section>
+
+  <div class="divider"><span>Form pengajuan</span></div>
+
+  <!-- INFO UMUM -->
+  <section class="card" id="commonSection">
+    <h3>Info umum</h3>
+    <div class="card-sub">Wajib diisi untuk semua jenis pengajuan.</div>
+
+    <div class="field">
+      <label for="namaProduk">Nama produk<span class="req">*</span></label>
+      <input type="text" id="namaProduk" placeholder="Contoh: Kartu Kredit Signature">
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="picNama">PIC produk — nama<span class="req">*</span></label>
+        <input type="text" id="picNama" placeholder="Nama lengkap PIC">
+        <div class="error-msg">Wajib diisi.</div>
+      </div>
+      <div class="field">
+        <label for="picKontak">PIC produk — kontak<span class="req">*</span></label>
+        <input type="text" id="picKontak" placeholder="Email atau nomor HP">
+        <div class="error-msg">Wajib diisi.</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="targetGoLive">Tanggal target go-live<span class="req">*</span></label>
+      <input type="date" id="targetGoLive">
+      <div class="error-msg">Wajib diisi.</div>
+      <div class="deadline-hint" id="deadlineHint"></div>
+    </div>
+  </section>
+
+  <!-- TYPE SELECTOR -->
+  <section class="card">
+    <h3>Tipe update<span class="req">*</span></h3>
+    <div class="card-sub">Pilih salah satu — field di bawah akan menyesuaikan.</div>
+    <div class="type-grid" id="typeGrid">
+      <div class="type-card" data-type="launch" role="button" tabindex="0" aria-pressed="false">
+        <div class="badge">A</div>
+        <div class="tt">Product launch</div>
+        <div class="ts">Produk atau fitur baru</div>
+      </div>
+      <div class="type-card" data-type="feature" role="button" tabindex="0" aria-pressed="false">
+        <div class="badge">B</div>
+        <div class="tt">Feature enhancement</div>
+        <div class="ts">Perubahan pada fitur existing</div>
+      </div>
+      <div class="type-card" data-type="compliance" role="button" tabindex="0" aria-pressed="false">
+        <div class="badge">C</div>
+        <div class="tt">Compliance update</div>
+        <div class="ts">Perubahan ketentuan/regulasi</div>
+      </div>
+      <div class="type-card" data-type="lainnya" role="button" tabindex="0" aria-pressed="false">
+        <div class="badge gray">•</div>
+        <div class="tt">Lainnya</div>
+        <div class="ts">Di luar kategori di atas</div>
+      </div>
+    </div>
+    <div class="type-err" id="typeErr">Pilih salah satu tipe update dulu.</div>
+  </section>
+
+  <!-- A. PRODUCT LAUNCH -->
+  <section class="card" id="section-launch" hidden>
+    <div class="section-head"><div class="badge">A</div><h3>Detail product launch</h3></div>
+    <div class="card-sub">Diisi tim Product — jadi bahan elevator pitch dan value proposition di video.</div>
+
+    <div class="field">
+      <label for="pl_elevatorPitch">Elevator pitch produk <span class="opt">(2–3 kalimat)</span><span class="req">*</span></label>
+      <textarea id="pl_elevatorPitch" placeholder="Ringkasan produk ini dalam 2-3 kalimat"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="pl_valueProp">Value proposition <span class="opt">(masalah customer yang diselesaikan)</span><span class="req">*</span></label>
+      <textarea id="pl_valueProp"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="pl_targetSegmen">Target segmen/customer<span class="req">*</span></label>
+      <input type="text" id="pl_targetSegmen">
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="pl_fiturUtama">Fitur utama<span class="req">*</span></label>
+      <textarea id="pl_fiturUtama"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="pl_syaratKetentuan">Syarat & ketentuan penting <span class="opt">(limit, biaya, tenor, dll)</span><span class="req">*</span></label>
+      <textarea id="pl_syaratKetentuan"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="pl_caraAkses">Cara akses/pengajuan <span class="opt">(step by step)</span><span class="req">*</span></label>
+      <textarea id="pl_caraAkses"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="pl_bedaKompetitor">Beda dengan produk lama/kompetitor <span class="opt">(kalau relevan)</span></label>
+      <textarea id="pl_bedaKompetitor"></textarea>
+    </div>
+    <div class="field">
+      <label for="pl_faq">FAQ/objection handling yang sering muncul<span class="req">*</span></label>
+      <textarea id="pl_faq"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="pl_materiLink">Link materi existing <span class="opt">(brosur, deck, demo internal)</span></label>
+      <input type="url" id="pl_materiLink" placeholder="https://...">
+      <div class="hint">Tempel link Drive/Sharepoint — upload file belum didukung di form ini.</div>
+    </div>
+  </section>
+
+  <!-- B. FEATURE ENHANCEMENT -->
+  <section class="card" id="section-feature" hidden>
+    <div class="section-head"><div class="badge">B</div><h3>Detail feature enhancement</h3></div>
+    <div class="card-sub">Fokus ke apa yang berubah dan dampaknya ke pegawai.</div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="fe_before">Sebelum (before)<span class="req">*</span></label>
+        <textarea id="fe_before"></textarea>
+        <div class="error-msg">Wajib diisi.</div>
+      </div>
+      <div class="field">
+        <label for="fe_after">Sesudah (after)<span class="req">*</span></label>
+        <textarea id="fe_after"></textarea>
+        <div class="error-msg">Wajib diisi.</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="fe_alasanManfaat">Kenapa perubahan ini dibuat / manfaat untuk customer<span class="req">*</span></label>
+      <textarea id="fe_alasanManfaat"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="fe_dampakProses">Dampak ke proses kerja pegawai <span class="opt">(sistem baru, dll)</span><span class="req">*</span></label>
+      <textarea id="fe_dampakProses"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="fe_tanggalEfektif">Tanggal efektif berlaku<span class="req">*</span></label>
+      <input type="date" id="fe_tanggalEfektif">
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+  </section>
+
+  <!-- C. COMPLIANCE UPDATE -->
+  <section class="card" id="section-compliance" hidden>
+    <div class="section-head"><div class="badge">C</div><h3>Detail compliance update</h3></div>
+    <div class="card-sub">Jelaskan ketentuan lama vs baru selengkap mungkin — ini yang paling sering ditanyakan cabang.</div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="cu_ketentuanLama">Ketentuan lama<span class="req">*</span></label>
+        <textarea id="cu_ketentuanLama"></textarea>
+        <div class="error-msg">Wajib diisi.</div>
+      </div>
+      <div class="field">
+        <label for="cu_ketentuanBaru">Ketentuan baru<span class="req">*</span></label>
+        <textarea id="cu_ketentuanBaru"></textarea>
+        <div class="error-msg">Wajib diisi.</div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="cu_alasanPerubahan">Alasan perubahan <span class="opt">(regulasi/kebijakan internal)</span><span class="req">*</span></label>
+      <textarea id="cu_alasanPerubahan"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="cu_tanggalEfektif">Tanggal efektif<span class="req">*</span></label>
+      <input type="date" id="cu_tanggalEfektif">
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+    <div class="field">
+      <label for="cu_risiko">Risiko/konsekuensi kalau pegawai tidak update<span class="req">*</span></label>
+      <textarea id="cu_risiko"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+  </section>
+
+  <!-- LAINNYA -->
+  <section class="card" id="section-lainnya" hidden>
+    <div class="section-head"><div class="badge gray">•</div><h3>Detail pengajuan lainnya</h3></div>
+    <div class="card-sub">Ceritakan kebutuhannya — tim MUG akan follow up untuk detail lebih lanjut.</div>
+    <div class="field">
+      <label for="ln_deskripsi">Deskripsi kebutuhan konten<span class="req">*</span></label>
+      <textarea id="ln_deskripsi" placeholder="Jelaskan konteks dan tujuan video yang dibutuhkan"></textarea>
+      <div class="error-msg">Wajib diisi.</div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn-secondary" id="resetBtn" type="button">Bersihkan form</button>
+    <button class="btn-primary" id="submitBtn" type="button">Kirim pengajuan</button>
+  </div>
+
+  <div class="confirm" id="confirmBox">
+    <h3>Pengajuan terkirim</h3>
+    <p>Tersimpan di riwayat di bawah. Tim MUG akan menghubungi PIC paling lambat H+3 untuk mendalami detail konten.</p>
+    <dl id="confirmDetails"></dl>
+  </div>
+
+  <div class="divider"><span>Riwayat pengajuan</span></div>
+  <section class="card">
+    <div class="history-note">Setiap pengajuan otomatis tersimpan sebagai baris baru di Google Sheet yang terhubung ke form ini.</div>
+    <div id="historyList"><div class="history-empty">Memuat riwayat…</div></div>
+  </section>
+
+  <footer>
+    <div class="roles">
+      <div class="role-card">
+        <div class="rt">Tim Product</div>
+        <div class="rd">Menyediakan konten dan fakta produk lewat form ini.</div>
+      </div>
+      <div class="role-card">
+        <div class="rt">Tim MUG</div>
+        <div class="rd">Produksi dan publikasi video ke MyLearn.</div>
+      </div>
+    </div>
+    <div class="benefit">Manfaat bagi tim Product: mengurangi beban repetitive question dari cabang, mempercepat adopsi produk oleh Sales/RM, menjaga konsistensi informasi di seluruh cabang, serta menyediakan laporan analitik keterjangkauan (views & completion rate) sebagai salah satu evidence untuk employee readiness.</div>
+  </footer>
+
+</div>
+
+<script>
+/* ====== ISI DUA BARIS INI SETELAH DEPLOY GOOGLE APPS SCRIPT ======
+   GOOGLE_SCRIPT_URL = Web app URL yang diakhiri "/exec" dari Deploy > New deployment.
+   SHEET_VIEW_URL   = link biasa Google Sheet-nya (opsional, buat tombol "Buka spreadsheet"). */
+const GOOGLE_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyPxDH1LEvFx0UDnOt8AlZx5WBQAjkZDSI9AolgDDhcVeoYWbg6A2gQlJW02wVLqelXUA/exec';
+const SHEET_VIEW_URL='';
+/* ================================================================= */
+
+const bulanID=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function fmtDate(iso){
+  if(!iso) return '-';
+  const d=new Date(iso+'T00:00:00');
+  if(isNaN(d)) return '-';
+  return d.getDate()+' '+bulanID[d.getMonth()]+' '+d.getFullYear();
+}
+function todayISO(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+document.getElementById('targetGoLive').min=todayISO();
+
+const typeMeta={
+  launch:{label:'Product launch',badge:'A',section:'section-launch'},
+  feature:{label:'Feature enhancement',badge:'B',section:'section-feature'},
+  compliance:{label:'Compliance update',badge:'C',section:'section-compliance'},
+  lainnya:{label:'Lainnya',badge:'•',section:'section-lainnya'}
+};
+let selectedType=null;
+
+const typeCards=document.querySelectorAll('.type-card');
+typeCards.forEach(card=>{
+  const pick=()=>selectType(card.dataset.type);
+  card.addEventListener('click',pick);
+  card.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}
+  });
+});
+
+function selectType(type){
+  selectedType=type;
+  typeCards.forEach(c=>{
+    const on=c.dataset.type===type;
+    c.classList.toggle('selected',on);
+    c.setAttribute('aria-pressed',on?'true':'false');
+  });
+  Object.values(typeMeta).forEach(m=>{
+    document.getElementById(m.section).hidden = (typeMeta[type].section!==m.section);
+  });
+  document.getElementById('typeErr').classList.remove('show');
+}
+
+// deadline hint
+const goLiveInput=document.getElementById('targetGoLive');
+goLiveInput.addEventListener('change',()=>{
+  const hint=document.getElementById('deadlineHint');
+  if(!goLiveInput.value){hint.style.display='none';return;}
+  const goLive=new Date(goLiveInput.value+'T00:00:00');
+  const deadline=new Date(goLive);
+  deadline.setDate(deadline.getDate()-14);
+  const today=new Date(todayISO()+'T00:00:00');
+  const daysLeft=Math.round((goLive-today)/86400000);
+  hint.style.display='block';
+  if(daysLeft<14){
+    hint.classList.add('warn');
+    hint.textContent='Kurang dari H-2 minggu (tersisa '+Math.max(daysLeft,0)+' hari). Ajukan sesegera mungkin — SLA produksi bisa mepet.';
+  } else {
+    hint.classList.remove('warn');
+    hint.textContent='Disarankan submit sebelum '+fmtDate(deadline.toISOString().slice(0,10))+' (H-2 minggu dari go-live).';
+  }
+});
+
+function clearErrors(){
+  document.querySelectorAll('.field.error').forEach(f=>f.classList.remove('error'));
+}
+function markError(id){
+  const el=document.getElementById(id);
+  el.closest('.field').classList.add('error');
+  return el;
+}
+function val(id){return document.getElementById(id).value.trim();}
+
+function requiredFieldsFor(type){
+  const common=['namaProduk','picNama','picKontak','targetGoLive'];
+  const byType={
+    launch:['pl_elevatorPitch','pl_valueProp','pl_targetSegmen','pl_fiturUtama','pl_syaratKetentuan','pl_caraAkses','pl_faq'],
+    feature:['fe_before','fe_after','fe_alasanManfaat','fe_dampakProses','fe_tanggalEfektif'],
+    compliance:['cu_ketentuanLama','cu_ketentuanBaru','cu_alasanPerubahan','cu_tanggalEfektif','cu_risiko'],
+    lainnya:['ln_deskripsi']
+  };
+  return common.concat(type?byType[type]:[]);
+}
+
+function collectDetails(type){
+  if(type==='launch') return {
+    'Elevator pitch':val('pl_elevatorPitch'),'Value proposition':val('pl_valueProp'),
+    'Target segmen':val('pl_targetSegmen'),'Fitur utama':val('pl_fiturUtama'),
+    'Syarat & ketentuan':val('pl_syaratKetentuan'),'Cara akses':val('pl_caraAkses'),
+    'Beda kompetitor':val('pl_bedaKompetitor'),'FAQ':val('pl_faq'),'Link materi':val('pl_materiLink')
+  };
+  if(type==='feature') return {
+    'Before':val('fe_before'),'After':val('fe_after'),'Alasan/manfaat':val('fe_alasanManfaat'),
+    'Dampak proses kerja':val('fe_dampakProses'),'Tanggal efektif':val('fe_tanggalEfektif')
+  };
+  if(type==='compliance') return {
+    'Ketentuan lama':val('cu_ketentuanLama'),'Ketentuan baru':val('cu_ketentuanBaru'),
+    'Alasan perubahan':val('cu_alasanPerubahan'),'Tanggal efektif':val('cu_tanggalEfektif'),
+    'Risiko jika tidak update':val('cu_risiko')
+  };
+  return {'Deskripsi':val('ln_deskripsi')};
+}
+
+let historyItems=[];
+let scriptConfigured=GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.indexOf('PASTE_')!==0;
+
+async function loadHistory(){
+  if(!scriptConfigured){
+    renderHistory([],'notConfigured');
+    return;
+  }
+  try{
+    const res=await fetch(GOOGLE_SCRIPT_URL,{method:'GET'});
+    const items=await res.json();
+    historyItems=Array.isArray(items)?items:[];
+    renderHistory(historyItems);
+  }catch(e){
+    renderHistory(historyItems,'fetchFailed');
+  }
+}
+function renderHistory(items,state){
+  const list=document.getElementById('historyList');
+  if(state==='notConfigured'){
+    list.innerHTML='<div class="history-empty">Riwayat belum aktif — isi GOOGLE_SCRIPT_URL di dalam kode dulu.</div>';
+    return;
+  }
+  if(state==='fetchFailed'){
+    const link=SHEET_VIEW_URL?' <a href="'+SHEET_VIEW_URL+'" target="_blank" rel="noopener">Buka spreadsheet</a> untuk cek langsung.':'';
+    list.innerHTML='<div class="history-empty">Gagal memuat riwayat dari spreadsheet.'+link+'</div>';
+    return;
+  }
+  if(!items.length){
+    list.innerHTML='<div class="history-empty">Belum ada pengajuan.</div>';
+    return;
+  }
+  list.innerHTML=items.slice(0,25).map(it=>{
+    const meta=typeMeta[it.type]||{badge:'•',label:it.type};
+    return '<div class="hist-item">'
+      +'<div class="badge'+(it.type==='lainnya'?' gray':'')+'">'+meta.badge+'</div>'
+      +'<div class="hist-body">'
+        +'<div class="hist-top"><span class="hist-name">'+escapeHTML(it.namaProduk)+'</span><span class="hist-type">'+meta.label+'</span></div>'
+        +'<div class="hist-meta">PIC '+escapeHTML(it.picNama)+' · Target go-live '+fmtDate(it.targetGoLive)+' · Diajukan '+fmtDate(it.submittedAt)+'</div>'
+      +'</div>'
+    +'</div>';
+  }).join('');
+}
+function escapeHTML(s){
+  return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+loadHistory();
+
+document.getElementById('submitBtn').addEventListener('click',async()=>{
+  clearErrors();
+  document.getElementById('typeErr').classList.remove('show');
+
+  if(!selectedType){
+    document.getElementById('typeErr').classList.add('show');
+    document.getElementById('typeGrid').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  const required=requiredFieldsFor(selectedType);
+  let firstInvalid=null;
+  required.forEach(id=>{
+    if(!val(id)){
+      const el=markError(id);
+      if(!firstInvalid) firstInvalid=el;
+    }
+  });
+  if(firstInvalid){
+    firstInvalid.scrollIntoView({behavior:'smooth',block:'center'});
+    firstInvalid.focus();
+    document.getElementById('liveRegion').textContent='Ada field wajib yang belum diisi.';
+    return;
+  }
+
+  const submitBtn=document.getElementById('submitBtn');
+  submitBtn.disabled=true;
+  submitBtn.textContent='Menyimpan…';
+
+  const submission={
+    id:Date.now()+'-'+Math.random().toString(36).slice(2,8),
+    submittedAt:todayISO(),
+    type:selectedType,
+    namaProduk:val('namaProduk'),
+    picNama:val('picNama'),
+    picKontak:val('picKontak'),
+    targetGoLive:val('targetGoLive'),
+    details:collectDetails(selectedType)
+  };
+
+  let saved=true;
+  if(!scriptConfigured){
+    saved=false;
+  } else {
+    try{
+      await fetch(GOOGLE_SCRIPT_URL,{method:'POST',body:JSON.stringify(submission)});
+      historyItems.unshift(submission);
+      renderHistory(historyItems);
+    }catch(e){
+      saved=false;
+    }
+  }
+
+  submitBtn.disabled=false;
+  submitBtn.textContent='Kirim pengajuan';
+
+  const box=document.getElementById('confirmBox');
+  const dl=document.getElementById('confirmDetails');
+  dl.innerHTML=
+    '<dt>Nama produk</dt><dd>'+escapeHTML(submission.namaProduk)+'</dd>'
+    +'<dt>Tipe update</dt><dd>'+typeMeta[selectedType].label+'</dd>'
+    +'<dt>PIC</dt><dd>'+escapeHTML(submission.picNama)+' · '+escapeHTML(submission.picKontak)+'</dd>'
+    +'<dt>Target go-live</dt><dd>'+fmtDate(submission.targetGoLive)+'</dd>';
+  if(!saved){
+    dl.innerHTML+='<dt>Catatan</dt><dd>Ringkasan ini tersimpan di layar, tapi gagal masuk ke riwayat bersama — coba kirim ulang nanti.</dd>';
+  }
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+  document.getElementById('liveRegion').textContent='Pengajuan terkirim.';
+
+  resetForm();
+});
+
+document.getElementById('resetBtn').addEventListener('click',resetForm);
+
+function resetForm(){
+  document.querySelectorAll('input[type=text],input[type=date],input[type=url],textarea').forEach(el=>el.value='');
+  clearErrors();
+  document.getElementById('deadlineHint').style.display='none';
+  selectedType=null;
+  typeCards.forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false');});
+  Object.values(typeMeta).forEach(m=>document.getElementById(m.section).hidden=true);
+}
+</script>
+</body>
+</html>
